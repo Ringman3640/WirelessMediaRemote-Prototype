@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Media.Imaging;
 using ViewModels.Services;
 using ViewModels.UserControls;
 
@@ -21,11 +20,6 @@ public partial class ImageSetDisplayTestWindow : Window
 
     public void OnLoad(object sender, EventArgs e)
     {
-        Size displaySize = new Size
-        {
-            Height = this.ActualHeight,
-            Width = this.ActualWidth
-        };
-        ImageSetDisplayElement.DataContext = new ImageSetDisplayVM(displaySize, _imageSetService);
+        ImageSetDisplayElement.DataContext = new ImageSetDisplayVM(_imageSetService);
     }
 }
