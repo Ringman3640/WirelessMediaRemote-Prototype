@@ -1,6 +1,6 @@
 ﻿using LibVLCSharp.Shared;
 using Microsoft.Win32;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 
 namespace ManualTestApp.TestServices;
 

@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 using ViewModels.Windows;
 
 namespace ViewModels;

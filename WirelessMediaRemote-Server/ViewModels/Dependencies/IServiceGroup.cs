@@ -1,4 +1,4 @@
-﻿namespace ViewModels.Services;
+﻿namespace ViewModels.Dependencies;
 
 public interface IServiceGroup
 {

@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibVLCSharp.Shared;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 
 namespace ViewModels.UserControls;
 

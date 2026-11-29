@@ -1,6 +1,6 @@
 ﻿using LibVLCSharp.Shared;
 
-namespace ViewModels.Services;
+namespace ViewModels.Dependencies;
 
 public interface IMediaPlayerService
 {

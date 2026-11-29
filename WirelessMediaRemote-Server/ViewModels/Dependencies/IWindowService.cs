@@ -1,6 +1,6 @@
 ﻿using ViewModels.Windows;
 
-namespace ViewModels.Services;
+namespace ViewModels.Dependencies;
 
 public interface IWindowService
 {

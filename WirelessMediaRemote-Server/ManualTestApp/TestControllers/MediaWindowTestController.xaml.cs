@@ -2,7 +2,7 @@
 using ManualTestApp.TestServices;
 using System.IO;
 using System.Windows;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 using ViewModels.Windows;
 using Wpf.Windows;
 

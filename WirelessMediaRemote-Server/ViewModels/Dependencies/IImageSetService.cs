@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media.Imaging;
 
-namespace ViewModels.Services;
+namespace ViewModels.Dependencies;
 
 public interface IImageSetService
 {

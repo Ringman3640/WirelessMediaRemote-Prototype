@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 
 namespace ViewModels.Windows;
 

@@ -1,5 +1,5 @@
 ﻿using System.Windows;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 using ViewModels.UserControls;
 
 namespace ManualTestApp.TestWindows;

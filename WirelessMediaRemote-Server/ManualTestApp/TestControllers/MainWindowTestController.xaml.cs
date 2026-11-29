@@ -1,7 +1,7 @@
 ﻿using ManualTestApp.TestServices;
 using System.Windows;
 using ViewModels;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 
 namespace ManualTestApp.TestControllers;
 

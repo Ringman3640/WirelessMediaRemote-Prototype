@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using Wpf.Windows;
 using ViewModels;
-using ViewModels.Services;
+using ViewModels.Dependencies;
 using Microsoft.Win32;
 using ViewModels.Windows;
 

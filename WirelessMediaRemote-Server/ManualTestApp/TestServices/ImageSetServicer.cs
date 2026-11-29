@@ -1,4 +1,4 @@
-﻿using ViewModels.Services;
+﻿using ViewModels.Dependencies;
 
 namespace ManualTestApp.TestServices;
 
