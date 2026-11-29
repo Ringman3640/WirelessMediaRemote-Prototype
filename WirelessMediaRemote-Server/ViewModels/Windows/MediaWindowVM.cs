@@ -20,4 +20,9 @@ public partial class MediaWindowVM : BaseWindowVM
         ImageSetDisplayDataContext = new ImageSetDisplayVM(_serviceGroup.ImageSetService);
         VideoDisplayDataContext = new VideoDisplayVM(_serviceGroup.MediaPlayerService);
     }
+
+    public void Exit()
+    {
+        _serviceGroup.WindowService.CloseWindow(this);
+    }
 }
