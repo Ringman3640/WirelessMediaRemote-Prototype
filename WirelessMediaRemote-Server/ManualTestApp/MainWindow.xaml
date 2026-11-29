@@ -24,6 +24,9 @@
             <Button x:Name="MediaWindowTestButton">
                 MediaWindow Test
             </Button>
+            <Button x:Name="MainWindowTestButton">
+                MainWindow Test
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

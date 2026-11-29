@@ -26,5 +26,10 @@ public partial class MainWindow : Window
         {
             new MediaWindowTestController().ShowDialog();
         };
+
+        MainWindowTestButton.Click += (object sender, RoutedEventArgs e) =>
+        {
+            new MainWindowTestController().ShowDialog();
+        };
     }
 }

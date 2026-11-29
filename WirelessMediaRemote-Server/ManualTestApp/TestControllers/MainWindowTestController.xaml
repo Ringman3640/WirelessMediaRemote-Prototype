@@ -1,0 +1,24 @@
+﻿<Window x:Class="ManualTestApp.TestControllers.MainWindowTestController"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ManualTestApp.TestControllers"
+        mc:Ignorable="d"
+        Title="MainWindowTestController" SizeToContent="WidthAndHeight">
+    <Grid Width="Auto" Height="Auto">
+        <StackPanel Margin="30">
+            <Button x:Name="NofityConnectedButton"
+                Height="30">
+                Notify Connected
+            </Button>
+            <Separator Visibility="Hidden"
+                   Height="20"/>
+
+            <Button x:Name="NofityDisconnectedButton"
+                Height="30">
+                Notify Disconnected
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

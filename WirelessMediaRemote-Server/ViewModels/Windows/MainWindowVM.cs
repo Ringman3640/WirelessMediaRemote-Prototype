@@ -20,9 +20,14 @@ public partial class MainWindowVM : BaseWindowVM
 
     private readonly IServiceGroup _serviceGroup;
 
+    private MediaWindowVM? _mediaWindow = null;
+
     public MainWindowVM(IServiceGroup ServiceGroup) : base(ServiceGroup.WindowService)
     {
         _serviceGroup = ServiceGroup;
+
+        _serviceGroup.ServerService.ServerConnected += OnServerConnected;
+        _serviceGroup.ServerService.ServerDisconnected += OnServerDisconnected;
     }
 
     [RelayCommand]
@@ -63,5 +68,17 @@ public partial class MainWindowVM : BaseWindowVM
     private void ToggleServerListeningState()
     {
         ServerListening = !ServerListening;
+    }
+
+    private void OnServerConnected()
+    {
+        _mediaWindow = new MediaWindowVM(_serviceGroup);
+        _serviceGroup.WindowService.ShowWindow(_mediaWindow);
+    }
+
+    private void OnServerDisconnected()
+    {
+        _mediaWindow?.Exit();
+        _mediaWindow = null;
     }
 }
