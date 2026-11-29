@@ -40,6 +40,7 @@ public partial class MediaWindowTestController : Window
 
         _serviceGroup = new ServiceGroup()
         {
+            ServerService = new ServerServicer(),
             WindowService = new WindowServicer(),
             MediaPlayerService = _mediaPlayerServicer,
             ImageSetService = _imageSetServicer

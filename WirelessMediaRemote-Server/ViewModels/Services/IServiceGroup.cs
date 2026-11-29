@@ -2,6 +2,8 @@
 
 public interface IServiceGroup
 {
+    IServerService ServerService { get; }
+
     IWindowService WindowService { get; }
 
     IMediaPlayerService MediaPlayerService { get; }
