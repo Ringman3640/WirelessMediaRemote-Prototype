@@ -1,0 +1,11 @@
+syntax = "proto3";
+option csharp_namespace = "Core";
+
+message DiscoveryRequest {
+    int32 response_port = 1;
+}
+
+message DiscoveryResponse {
+    int32 connect_port = 1;
+    string host_name = 2;
+}
