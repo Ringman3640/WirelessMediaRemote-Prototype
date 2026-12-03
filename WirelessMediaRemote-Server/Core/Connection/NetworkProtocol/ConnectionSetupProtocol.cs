@@ -3,7 +3,7 @@ using System.Net.Sockets;
 
 namespace Core.Connection.NetworkProtocol;
 
-internal static class ConnectionProtocol
+internal static class ConnectionSetupProtocol
 {
     internal static Connection Process(Stream stream)
     {
