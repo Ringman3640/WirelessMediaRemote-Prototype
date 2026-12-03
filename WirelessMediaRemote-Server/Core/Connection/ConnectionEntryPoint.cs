@@ -1,17 +1,31 @@
-﻿namespace Core.Connection;
+﻿using Core.Connection.NetworkProtocol;
+using System.Net;
+using System.Net.Sockets;
+
+namespace Core.Connection;
 
 internal class ConnectionEntryPoint
 {
     internal delegate void ConnectionHandler(Connection connection);
 
-    private ConnectionHandler _connectionHandler;
+    private readonly ConnectionHandler _connectionHandler;
+
+    private readonly TcpListener _listener;
+
+    private readonly Thread _listeningThread;
+
+    // For some fucking reason the Active command on TcpListener is protected so I can't access it.
+    // Need to create a separate bool for knowing if the listener is running. 
+    private bool _listenerActive;
 
     private object _stateLock;
-
 
     public ConnectionEntryPoint(ConnectionHandler connectionHandler)
     {
         _connectionHandler = connectionHandler;
+        _listener = new TcpListener(IPAddress.Any, 0); // 0 indicates use ephemeral port
+        _listeningThread = new Thread(ListenerThreadProcess);
+        _listenerActive = false;
         _stateLock = new object();
     }
 
@@ -24,7 +38,17 @@ internal class ConnectionEntryPoint
     /// </remarks>
     public int Start()
     {
-        throw new NotImplementedException();
+        lock (_stateLock)
+        {
+            if (!_listenerActive)
+            {
+                _listener.Start();
+                _listenerActive = true;
+                _listeningThread.Start();
+            }
+
+            return ((IPEndPoint)_listener.LocalEndpoint).Port;
+        }
     }
 
     /// <summary>
@@ -32,6 +56,47 @@ internal class ConnectionEntryPoint
     /// </summary>
     public void Stop()
     {
-        throw new NotImplementedException();
+        lock (_stateLock)
+        {
+            if (!_listenerActive)
+            {
+                return;
+            }
+
+            _listenerActive = false;
+            _listener.Stop();
+        }
+
+        _listeningThread.Join();
+    }
+
+    private void ListenerThreadProcess()
+    {
+        while (true)
+        {
+            lock (_stateLock)
+            {
+                if (!_listenerActive)
+                {
+                    return;
+                }
+            }
+
+            try
+            {
+                TcpClient client = _listener.AcceptTcpClient();
+                Connection connection = ConnectionSetupProtocol.Process(client.GetStream());
+                _connectionHandler.Invoke(connection);
+            }
+            catch
+            {
+                // InvalidOperationException shouldn't ever be thrown since the listener is always started
+                // Only exception possible is SocketException, which means the connecting socket failed
+                // In this case, keep the listner running
+                // Expected behavior is to keep running until a successful connection is made
+                // Basically do nothing with the exception
+                continue;
+            }
+        }
     }
 }
