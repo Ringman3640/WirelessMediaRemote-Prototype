@@ -85,6 +85,7 @@ internal class ConnectionEntryPoint
             try
             {
                 TcpClient client = _listener.AcceptTcpClient();
+                client.NoDelay = true;
                 Connection connection = ConnectionSetupProtocol.Process(client.GetStream());
                 _connectionHandler.Invoke(connection);
             }
