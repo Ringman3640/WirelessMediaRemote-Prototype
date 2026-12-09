@@ -5,6 +5,14 @@ namespace Core.Connection.NetworkProtocol;
 
 internal static class ConnectionSetupProtocol
 {
+    /// <summary>
+    /// Executes the connection setup network protocol on the given <see cref="Stream"/>.
+    /// </summary>
+    /// <returns>The resulting <see cref="Connection"/> on success.</returns>
+    /// <remarks>
+    /// This method blocks until the connection succeeds, or until an exception is generated.
+    /// To cancel the process (such as for a timeout), dispose/close the provided stream object.
+    /// </remarks>
     internal static Connection Process(Stream stream)
     {
         // Read buffer
