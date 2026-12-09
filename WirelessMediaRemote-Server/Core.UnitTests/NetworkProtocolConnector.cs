@@ -13,35 +13,50 @@ internal class NetworkProtocolConnector
     /// <summary>
     /// Stream to be consumed by the testing NetworkProtocol
     /// </summary>
-    public NetworkStream ConnectorStream;
+    public NetworkStream ConnectorStream
+    {
+        get { return _serverConnection.GetStream(); }
+    }
+
+    private TcpClient _clientConnection;
+
+    private TcpClient _serverConnection;
 
     public NetworkProtocolConnector(Action<NetworkStream> connectorProcess)
     {
-        using TcpListener listener = new(IPAddress.Any, 0);
-        TcpClient clientConnection = new();
-        listener.Start();
-
-        int listenerPort = ((IPEndPoint)listener.LocalEndpoint).Port;
-        clientConnection.ConnectAsync(IPAddress.Loopback, listenerPort);
-
-        TcpClient serverConnection = listener.AcceptTcpClient();
-        listener.Stop();
-
-        ConnectorStream = serverConnection.GetStream();
+        InitializeConnections();
 
         Task.Run(() =>
         {
-            connectorProcess.Invoke(clientConnection.GetStream());
+            connectorProcess.Invoke(_clientConnection!.GetStream());
         });
 
-        if (TimeoutMs > 0)
+        StartTimeout();
+    }
+
+    private void InitializeConnections()
+    {
+        using TcpListener listener = new(IPAddress.Any, 0);
+        _clientConnection = new();
+
+        listener.Start();
+        int listenerPort = ((IPEndPoint)listener.LocalEndpoint).Port;
+        _clientConnection.ConnectAsync(IPAddress.Loopback, listenerPort);
+        _serverConnection = listener.AcceptTcpClient();
+    }
+
+    private void StartTimeout()
+    {
+        if (TimeoutMs <= 0)
         {
-            Task.Run(async () =>
-            {
-                await Task.Delay(TimeoutMs);
-                clientConnection.Close();
-                serverConnection.Close();
-            });
+            return;
         }
+
+        Task.Run(async () =>
+        {
+            await Task.Delay(TimeoutMs);
+            _clientConnection!.Close();
+            _serverConnection!.Close();
+        });
     }
 }
