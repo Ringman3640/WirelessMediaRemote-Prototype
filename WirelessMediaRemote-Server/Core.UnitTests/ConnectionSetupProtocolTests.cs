@@ -9,7 +9,7 @@ public class ConnectionSetupProtocolTests
 {
     public ConnectionSetupProtocolTests()
     {
-        //NetworkProtocolConnector.TimeoutMs = 1000;
+        NetworkProtocolConnector.TimeoutMs = 1000;
     }
 
     [Fact]
