@@ -30,6 +30,7 @@ internal static class ConnectionSetupProtocol
 
         // Setup connection listener, send port number for listener
         using TcpListener listener = new(IPAddress.Any, 0);
+        listener.Start();
         int port = ((IPEndPoint)listener.LocalEndpoint).Port;
         byte[] portPayload = BitConverter.GetBytes(port);
         if (BitConverter.IsLittleEndian) Array.Reverse(timestampPayload); // Same endianness shit from above
@@ -39,6 +40,7 @@ internal static class ConnectionSetupProtocol
         // Order: (1. Main line)  (2. Thumbnail line)
         TcpClient mainLineClient = listener.AcceptTcpClient();
         TcpClient thumbnailLineClient = listener.AcceptTcpClient();
+        listener.Stop();
 
         // Connection created, return connection values
         return new Connection(mainLineClient, thumbnailLineClient);
