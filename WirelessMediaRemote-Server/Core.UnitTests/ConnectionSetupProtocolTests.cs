@@ -53,4 +53,30 @@ public class ConnectionSetupProtocolTests
             thumbnailLineClient?.Close();
         }
     }
+
+    [Fact]
+    public void Process_ClosingCommunication_ShouldThrowException()
+    {
+        NetworkProtocolConnector connector = new((client, server) =>
+        {
+            _ = client.ReadByte();
+            client.WriteByte(0);
+            _ = client.ReadByte();
+            client.WriteByte(1);
+
+            server.Close();
+        });
+        Exception? except = null;
+
+        try
+        {
+            _ = ConnectionSetupProtocol.Process(connector.ConnectorStream);
+        }
+        catch (Exception caughtExcept)
+        {
+            except = caughtExcept;
+        }
+
+        except.ShouldNotBeNull();
+    }
 }
