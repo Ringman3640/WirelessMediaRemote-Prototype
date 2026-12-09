@@ -34,6 +34,18 @@ internal class NetworkProtocolConnector
         StartTimeout();
     }
 
+    public NetworkProtocolConnector(Action<NetworkStream, TcpClient> connectorProcess)
+    {
+        InitializeConnections();
+
+        Task.Run(() =>
+        {
+            connectorProcess.Invoke(_clientConnection!.GetStream(), _serverConnection!);
+        });
+
+        StartTimeout();
+    }
+
     private void InitializeConnections()
     {
         using TcpListener listener = new(IPAddress.Any, 0);
