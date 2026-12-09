@@ -17,7 +17,7 @@ internal class NetworkProtocolConnector
 
     public NetworkProtocolConnector(Action<NetworkStream> connectorProcess)
     {
-        TcpListener listener = new(IPAddress.Any, 0);
+        using TcpListener listener = new(IPAddress.Any, 0);
         TcpClient clientConnection = new();
         listener.Start();
 
