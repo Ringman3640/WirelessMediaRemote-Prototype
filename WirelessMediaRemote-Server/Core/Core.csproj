@@ -12,8 +12,9 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+	<Protobuf Include="..\..\Protobuf\*.proto" ProtoRoot="..\..\Protobuf" />
 
-	  <Protobuf Include="..\..\Protobuf\*.proto" ProtoRoot="..\..\Protobuf" />
+	  <InternalsVisibleTo Include="Core.IntegrationTests"/>
   </ItemGroup>
 
 </Project>
