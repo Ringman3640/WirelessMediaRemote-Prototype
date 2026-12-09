@@ -33,7 +33,7 @@ internal static class ConnectionSetupProtocol
         listener.Start();
         int port = ((IPEndPoint)listener.LocalEndpoint).Port;
         byte[] portPayload = BitConverter.GetBytes(port);
-        if (BitConverter.IsLittleEndian) Array.Reverse(timestampPayload); // Same endianness shit from above
+        if (BitConverter.IsLittleEndian) Array.Reverse(portPayload); // Same endianness shit from above
         stream.Write(portPayload, 0, portPayload.Length);
 
         // Wait for connections form client
