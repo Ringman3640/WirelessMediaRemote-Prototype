@@ -7,17 +7,22 @@ internal static class ConnectionSetupProtocol
 {
     internal static Connection Process(Stream stream)
     {
+        // Read buffer
+        // Buffer size is 1 since the remote connector should only be sending ack bytes
+        byte[] readBuffer = new byte[1];
+
         // Send connection acknowledgement byte
         stream.WriteByte(1);
 
         // Read byte from client (indicates to start sending a byte to calculate latency) (val should be 0)
-        _ = stream.ReadByte();
+        // Use ReadExcalty instead of ReadByte since ReadByte does not throw on stream end
+        stream.ReadExactly(readBuffer, 0, 1);
 
         // Send latency calculation byte
         stream.WriteByte(0);
 
         // Read byte from client (request for the server timestamp) (val should be 1)
-        _ = stream.ReadByte();
+        stream.ReadExactly(readBuffer, 0, 1);
 
         // Send the current Unix timestamp in ms.
         long timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -26,7 +31,7 @@ internal static class ConnectionSetupProtocol
         stream.Write(timestampPayload, 0, timestampPayload.Length);
 
         // Read byte from client (indicates to start connection; latency timestamp calc is done) (val should be 1)
-        _ = stream.ReadByte();
+        stream.ReadExactly(readBuffer, 0, 1);
 
         // Setup connection listener, send port number for listener
         using TcpListener listener = new(IPAddress.Any, 0);
