@@ -41,6 +41,8 @@ public class ConnectionSetupProtocolTests
 
                 thumbnailLineClient = new TcpClient();
                 thumbnailLineClient.Connect(IPAddress.Loopback, port);
+
+                client.WriteByte(1);
             });
 
             Core.Connection.Connection? connection = ConnectionSetupProtocol.Process(connector.ConnectorStream);
