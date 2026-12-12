@@ -57,7 +57,7 @@ public class ConnectionSetupProtocolTests
     }
 
     [Fact]
-    public void Process_ClosingCommunication_ShouldThrowException()
+    public void Process_ClosingOnSetup_ShouldThrowException()
     {
         NetworkProtocolConnector connector = new((client, server) =>
         {
@@ -77,6 +77,49 @@ public class ConnectionSetupProtocolTests
         catch (Exception caughtExcept)
         {
             except = caughtExcept;
+        }
+
+        except.ShouldNotBeNull();
+    }
+
+    [Fact]
+    public void Process_ClosingOnConnect_ShouldThrowException()
+    {
+        TcpClient mainLineClient = new TcpClient();
+        NetworkProtocolConnector connector = new((client, server) =>
+        {
+            _ = client.ReadByte();
+            client.WriteByte(0);
+            _ = client.ReadByte();
+            client.WriteByte(1);
+
+            byte[] timestampBuffer = new byte[8];
+            client.ReadExactly(timestampBuffer, 0, 8);
+
+            client.WriteByte(1);
+
+            byte[] portBuffer = new byte[4];
+            client.ReadExactly(portBuffer, 0, 4);
+            if (BitConverter.IsLittleEndian) Array.Reverse(portBuffer);
+            int port = BitConverter.ToInt32(portBuffer);
+
+            mainLineClient.Connect(IPAddress.Loopback, port);
+
+            server.Close();
+        });
+        Exception? except = null;
+
+        try
+        {
+            _ = ConnectionSetupProtocol.Process(connector.ConnectorStream);
+        }
+        catch (Exception caughtExcept)
+        {
+            except = caughtExcept;
+        }
+        finally
+        {
+            mainLineClient.Close();
         }
 
         except.ShouldNotBeNull();
