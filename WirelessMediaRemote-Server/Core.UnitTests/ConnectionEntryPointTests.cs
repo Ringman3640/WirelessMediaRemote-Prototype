@@ -1,5 +1,4 @@
 ﻿using Core.Connection;
-using Core.Connection.NetworkProtocol;
 using Shouldly;
 using System.Diagnostics;
 using System.Net;
@@ -68,5 +67,60 @@ public class ConnectionEntryPointTests
             mainLineClient?.Close();
             thumbnailLineClient?.Close();
         }
+    }
+    [Fact]
+    public void Start_BlockingClientProtocolOnSetup_ThrowsExceptionAfterTimeoutDuration()
+    {
+        TcpClient? mainLineClient = null;
+        TcpClient? thumbnailLineClient = null;
+        Action<NetworkStream> validClientProtol = (clientStream) =>
+        {
+            _ = clientStream.ReadByte();
+            clientStream.WriteByte(0);
+            _ = clientStream.ReadByte();
+            clientStream.WriteByte(1);
+
+            byte[] timestampBuffer = new byte[8];
+            clientStream.ReadExactly(timestampBuffer, 0, 8);
+
+            // Client protocol should write to server here
+            // This read should throw when the server closes the connection on timeout
+            clientStream.ReadExactly(timestampBuffer, 0, 8);
+        };
+        ConnectionEntryPoint connectionEntryPoint = new((connection) => { });
+        Exception? caughtException = null;
+        bool exceptionCausedByTestTimeout = false;
+
+        try
+        {
+            int port = connectionEntryPoint.Start();
+
+            TcpClient clientConnector = new();
+            clientConnector.Connect(IPAddress.Loopback, port);
+
+            // Setup timer in case the ConnectionEntryPoint fails to timeout itself
+            using System.Threading.Timer timeoutTimer = new((state) =>
+            {
+                exceptionCausedByTestTimeout = true;
+                clientConnector.Close();
+            });
+            TimeSpan timeoutTime = ConnectionEntryPoint.ConnectionTimeout + TimeSpan.FromSeconds(1);
+            timeoutTimer.Change(timeoutTime, Timeout.InfiniteTimeSpan);
+
+            // Call to protocol should block then eventually throw
+            validClientProtol.Invoke(clientConnector.GetStream());
+        }
+        catch (Exception except)
+        {
+            caughtException = except;
+        }
+        finally
+        {
+            mainLineClient?.Close();
+            thumbnailLineClient?.Close();
+        }
+
+        caughtException.ShouldNotBeNull();
+        exceptionCausedByTestTimeout.ShouldBeFalse();
     }
 }

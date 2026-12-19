@@ -6,6 +6,8 @@ namespace Core.Connection;
 
 internal class ConnectionEntryPoint
 {
+    internal static readonly TimeSpan ConnectionTimeout = TimeSpan.FromSeconds(5);
+
     internal delegate void ConnectionHandler(Connection connection);
 
     private readonly ConnectionHandler _connectionHandler;
@@ -86,7 +88,14 @@ internal class ConnectionEntryPoint
             {
                 TcpClient client = _listener.AcceptTcpClient();
                 client.NoDelay = true;
-                Connection connection = ConnectionSetupProtocol.Process(client.GetStream());
+
+                using System.Threading.Timer timeoutTimer = new((state) =>
+                {
+                    client.Close();
+                });
+                timeoutTimer.Change(ConnectionTimeout, Timeout.InfiniteTimeSpan); // Start timeout
+                Connection connection = ConnectionSetupProtocol.Process(client.GetStream()); // Process connection
+                timeoutTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan); // Stop timeout
                 _connectionHandler.Invoke(connection);
             }
             catch
