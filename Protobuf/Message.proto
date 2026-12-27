@@ -1,0 +1,6 @@
+syntax = "proto3";
+option csharp_namespace = "Core";
+
+message Message {
+    uint32 transaction_id = 1;
+}
