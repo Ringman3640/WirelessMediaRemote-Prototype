@@ -2,7 +2,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Core.Connection;
+namespace Core.Connections;
 
 internal class DiscoveryResponder
 {

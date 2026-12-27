@@ -1,4 +1,4 @@
-﻿using Core.Connection;
+﻿using Core.Connections;
 using Shouldly;
 using System.Diagnostics;
 using System.Net;
@@ -13,7 +13,7 @@ public class ConnectionEntryPointTests
     {
         TcpClient? mainLineClient = null;
         TcpClient? thumbnailLineClient = null;
-        Connection.Connection? returnedConnection = null;
+        Connection? returnedConnection = null;
         Action<NetworkStream> validClientProtol = (clientStream) =>
         {
             _ = clientStream.ReadByte();

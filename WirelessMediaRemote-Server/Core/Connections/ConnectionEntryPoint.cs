@@ -1,8 +1,8 @@
-﻿using Core.Connection.NetworkProtocol;
+﻿using Core.Connections.NetworkProtocol;
 using System.Net;
 using System.Net.Sockets;
 
-namespace Core.Connection;
+namespace Core.Connections;
 
 internal class ConnectionEntryPoint
 {

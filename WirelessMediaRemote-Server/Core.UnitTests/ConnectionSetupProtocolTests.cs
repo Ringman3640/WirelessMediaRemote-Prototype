@@ -1,4 +1,5 @@
-﻿using Core.Connection.NetworkProtocol;
+﻿using Core.Connections;
+using Core.Connections.NetworkProtocol;
 using Shouldly;
 using System.Net;
 using System.Net.Sockets;
@@ -45,7 +46,7 @@ public class ConnectionSetupProtocolTests
                 client.WriteByte(1);
             });
 
-            Core.Connection.Connection? connection = ConnectionSetupProtocol.Process(connector.ConnectorStream);
+            Connection? connection = ConnectionSetupProtocol.Process(connector.ConnectorStream);
 
             connection.ShouldNotBeNull();
         }

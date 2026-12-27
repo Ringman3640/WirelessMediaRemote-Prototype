@@ -1,7 +1,7 @@
 ﻿using System.Net;
 using System.Net.Sockets;
 
-namespace Core.Connection.NetworkProtocol;
+namespace Core.Connections.NetworkProtocol;
 
 internal static class ConnectionSetupProtocol
 {
