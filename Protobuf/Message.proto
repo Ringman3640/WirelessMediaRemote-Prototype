@@ -1,6 +1,12 @@
 syntax = "proto3";
 option csharp_namespace = "Core";
 
+enum MessageType {
+    Temporary = 1;
+}
+
 message Message {
     uint32 transaction_id = 1;
+    MessageType type = 2;
+    bytes data = 3;
 }
