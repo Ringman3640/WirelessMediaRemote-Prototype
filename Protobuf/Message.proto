@@ -2,8 +2,8 @@ syntax = "proto3";
 option csharp_namespace = "Core";
 
 enum MessageType {
-    Unspecified = 0;
-    Temporary = 1;
+    Message_Type_Unspecified = 0;
+    Message_Type_Temporary = 1;
 }
 
 message Message {
